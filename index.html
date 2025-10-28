@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <!-- Menentukan karakter encoding agar teks tampil benar -->
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <!-- Membuat tampilan responsif di perangkat mobile -->
+  <title>Statistik Kabupaten Gunung Kidul</title>
+  
+  <style>
+    /* ==========================
+       VARIABEL WARNA & GAYA DASAR
+       ========================== */
+    :root{
+      --bg1:#4a7694;      /* warna biru muda (atas gradasi) */
+      --bg2:#00264d;      /* warna biru tua (bawah gradasi) */
+      --panel:#13243d;    /* warna dasar panel/card */
+      --text:#c8d3e4;     /* warna teks utama */
+      --accent:#7cd992;   /* warna aksen (misal untuk badge) */
+      --r:5px;            /* border-radius default */
+    }
+
+    /* Reset margin dan pengaturan box agar semua elemen konsisten */
+    *{box-sizing:border-box;margin:0}
+
+    /* ==========================
+       GAYA UTAMA BODY HALAMAN
+       ========================== */
+    body{
+      min-height:100vh;              /* minimal tinggi 1 layar penuh */
+      padding:20px;                  /* jarak isi dari tepi layar */
+      color:var(--text);             /* warna teks utama */
+      background: var(--bg1);        /* fallback kalau gradasi tidak didukung */
+      background: linear-gradient(   /* gradasi vertikal dari biru muda ke gelap */
+        180deg, var(--bg1) 0%, #1b4f91 40%, var(--bg2) 100%);
+      font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+    }
+
+    /* Pembungkus utama konten */
+    .wrap{
+      max-width:1000px;  /* lebar maksimal konten */
+      margin:auto;       /* posisikan di tengah halaman */
+      display:grid;
+      gap:16px;          /* jarak antar elemen grid */
+    }
+
+    /* ==========================
+       BAGIAN HEADER
+       ========================== */
+    header{
+      display:flex;                       /* gunakan flexbox agar logo & teks sejajar */
+      justify-content:space-between;      /* logo di kiri, tanggal di kanan */
+      align-items:center;                 /* sejajarkan vertikal tengah */
+    }
+
+    /* Grup kiri: logo + teks */
+    header .left{
+      display:flex;
+      align-items:center;
+      gap:8px;  /* jarak kecil antara logo dan teks */
+    }
+
+    /* Logo Gunung Kidul */
+    header img{
+      width:80px;
+      height:80px;
+      object-fit:contain; /* menjaga proporsi logo */
+    }
+
+    /* Grup kanan (informasi tahun terakhir update) */
+    header .right{text-align:right}
+
+    /* Judul besar */
+    h1{font-size:18px;color:#fff}
+
+    /* Lencana kecil “Gunung Kidul” */
+    .badge{
+      background:var(--accent);
+      color:#082016;
+      font-weight:700;
+      border-radius:999px; /* bentuk oval */
+      padding:4px 10px;
+      font-size:12px;
+      margin-right:8px;
+    }
+
+    /* ==========================
+       PANEL UMUM (CARD)
+       ========================== */
+    .panel{
+      background:rgba(19,36,61,0.85); /* transparan sedikit agar efek depth */
+      border-radius:var(--r);
+      padding:14px;
+      border:1px solid rgba(255,255,255,0.08);
+      box-shadow:0 4px 14px rgba(0,0,0,0.3);
+    }
+
+    /* ==========================
+       BAGIAN STATISTIK (4 CARD)
+       ========================== */
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); /* layout fleksibel */
+      gap:12px;
+    }
+    .num{font-size:20px;color:#fff;font-weight:700} /* angka besar di tiap panel */
+    .label{font-size:12px;opacity:.9}               /* keterangan kecil */
+
+    /* ==========================
+       BAGIAN PETA
+       ========================== */
+    .map{
+      border-radius:var(--r);
+      overflow:hidden;
+      border:1px solid #ffffff12;
+    }
+    .map img{width:100%;height:auto;display:block} /* agar peta menyesuaikan layar */
+
+    /* ==========================
+       TABEL PENDUDUK + RASIO
+       ========================== */
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:8px;
+    }
+    thead{background:#1b2b52} /* warna latar untuk header tabel */
+    th,td{
+      padding:8px 10px;
+      text-align:center;
+      border-bottom:1px solid #ffffff1a;
+    }
+    tr:nth-child(even){background:#ffffff08} /* baris genap diberi latar lembut */
+    .total{
+      background:#8fbcb8;
+      color:#000;
+      font-weight:700;
+    }
+
+    /* ==========================
+       FOOTER
+       ========================== */
+    footer{
+      text-align:center;
+      font-size:12px;
+      opacity:.8;
+    }
+
+    /* ==========================
+       RESPONSIVE UNTUK HP
+       ========================== */
+    @media (max-width:600px){
+      header{
+        flex-direction:column; /* ubah jadi vertikal */
+        gap:6px;
+        text-align:center;
+      }
+      header .left{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- ==========================
+         HEADER: LOGO + JUDUL + TAHUN UPDATE
+         ========================== -->
+    <header class="panel">
+      <div class="left">
+        <!-- Logo kabupaten -->
+        <img src="https://4.bp.blogspot.com/-RBDErE7ZWsM/UNa8D1IxuqI/AAAAAAAAIZQ/ujBaGQ_H4M0/s1600/LOGO+KABUPATEN+GUNUNG+KIDUL.png" alt="Logo Gunung Kidul">
+        <!-- Judul dashboard -->
+        <div>
+          <span class="badge">Gunung Kidul</span>
+          <h1>Dashboard Statistik Kabupaten Gunung Kidul</h1>
+          <div style="font-size:12px;opacity:.9">Data demografi & wilayah (BPS, 2019–2024)</div>
+        </div>
+      </div>
+
+      <!-- Keterangan terakhir diperbarui -->
+      <div class="right">
+        <div style="font-size:12px;opacity:.9">Terakhir diperbarui</div>
+        <div style="font-weight:800;color:#fff">2024</div>
+      </div>
+    </header>
+
+    <!-- ==========================
+         STATISTIK UTAMA (4 ANGKA)
+         ========================== -->
+    <section class="stats">
+      <!-- Tiap div.panel menampilkan 1 metrik -->
+      <div class="panel"><div class="num" id="pop">0</div><div class="label">Jumlah Penduduk (jiwa)</div></div>
+      <div class="panel"><div class="num" id="area">0</div><div class="label">Luas Wilayah</div></div>
+      <div class="panel"><div class="num" id="density">0</div><div class="label">Kepadatan Penduduk</div></div>
+      <div class="panel"><div class="num" id="kec">0</div><div class="label">Jumlah Kecamatan</div></div>
+    </section>
+
+    <!-- ==========================
+         PETA GUNUNG KIDUL
+         ========================== -->
+    <section class="map panel">
+      <h3 style="color:#fff;margin-bottom:8px">Peta Kabupaten Gunung Kidul</h3>
+      <img src="https://4.bp.blogspot.com/-ufo7csvnmpk/UmtlLVIvjSI/AAAAAAAAAW8/wt_9vhcOjqs/s1600/administrasi-gunung-kidul.jpg" alt="Peta Kabupaten Gunung Kidul">
+    </section>
+
+    <!-- ==========================
+         TABEL PENDUDUK + RASIO JENIS KELAMIN
+         ========================== -->
+    <section class="panel">
+      <h3 style="color:#fff;margin-bottom:8px">
+        Jumlah Penduduk & Rasio Jenis Kelamin per Kecamatan (2019–2024)
+      </h3>
+
+      <!-- Struktur tabel: header + isi -->
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Kecamatan</th>
+            <th>Jumlah Penduduk (Jiwa)</th>
+            <th>Rasio Jenis Kelamin (2024)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Setiap baris mewakili 1 kecamatan -->
+          <tr><td>1</td><td>Panggang</td><td>29.580</td><td>95,20</td></tr>
+          <tr><td>2</td><td>Purwosari</td><td>21.038</td><td>94,06</td></tr>
+          <tr><td>3</td><td>Paliyan</td><td>32.750</td><td>96,15</td></tr>
+          <tr><td>4</td><td>Saptosari</td><td>38.919</td><td>98,91</td></tr>
+          <tr><td>5</td><td>Tepus</td><td>36.834</td><td>96,76</td></tr>
+          <tr><td>6</td><td>Tanjungsari</td><td>26.246</td><td>95,02</td></tr>
+          <tr><td>7</td><td>Rongkop</td><td>29.820</td><td>97,32</td></tr>
+          <tr><td>8</td><td>Girisubo</td><td>26.848</td><td>96,12</td></tr>
+          <tr><td>9</td><td>Semanu</td><td>58.299</td><td>98,39</td></tr>
+          <tr><td>10</td><td>Ponjong</td><td>57.777</td><td>96,78</td></tr>
+          <tr><td>11</td><td>Karangmojo</td><td>57.058</td><td>98,54</td></tr>
+          <tr><td>12</td><td>Wonosari</td><td>87.331</td><td>98,40</td></tr>
+          <tr><td>13</td><td>Playen</td><td>59.510</td><td>97,70</td></tr>
+          <tr><td>14</td><td>Patuk</td><td>33.996</td><td>97,47</td></tr>
+          <tr><td>15</td><td>Gedangsari</td><td>44.819</td><td>98,67</td></tr>
+          <tr><td>16</td><td>Nglipar</td><td>34.006</td><td>99,82</td></tr>
+          <tr><td>17</td><td>Ngawen</td><td>34.931</td><td>97,23</td></tr>
+          <tr><td>18</td><td>Semin</td><td>57.100</td><td>100,36</td></tr>
+          <!-- Total kabupaten -->
+          <tr class="total">
+            <td colspan="2">Total Penduduk Kabupaten Gunung Kidul</td>
+            <td>766.862</td>
+            <td>97,71</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==========================
+         FOOTER
+         ========================== -->
+    <footer>
+      Sumber: BPS Kabupaten Gunung Kidul (2019–2024).
+    </footer>
+  </div>
+
+  <!-- ==========================
+       SCRIPT JS UNTUK MENGHITUNG OTOMATIS
+       ========================== -->
+  <script>
+    /* Data utama untuk perhitungan dinamis */
+    const data={
+      population:776926,   // total penduduk
+      area:1485.36,        // luas wilayah km²
+      kecamatan:18         // jumlah kecamatan
+    };
+
+    /* Fungsi format angka menjadi format lokal Indonesia */
+    const fmt=(n,s='id-ID')=>n.toLocaleString(s);
+
+    /* Menampilkan data ke elemen HTML berdasarkan id */
+    document.getElementById('pop').textContent=fmt(data.population); // total penduduk
+    document.getElementById('area').textContent=fmt(data.area)+' km²'; // luas wilayah
+    document.getElementById('density').textContent=
+      fmt(Math.round(data.population/data.area))+' jiwa/km²'; // kepadatan penduduk
+    document.getElementById('kec').textContent=data.kecamatan; // jumlah kecamatan
+  </script>
+</body>
+</html>
